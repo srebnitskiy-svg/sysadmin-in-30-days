@@ -1,0 +1,20 @@
+# /etc/netplan/50-lab.yaml   (Ubuntu Server 24.04 LTS)
+# 1. Find your interface name with:  ip -br link      (VirtualBox usually shows enp0s3)
+# 2. If the installer already created a file in /etc/netplan/, EDIT THAT FILE instead of
+#    adding a second one (two files can define the same interface and confuse you).
+# 3. Spaces only, no tabs. Permissions must be 600:  sudo chmod 600 /etc/netplan/50-lab.yaml
+# 4. Test safely:  sudo netplan try      (reverts after 120 s unless you press Enter)
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 10.30.0.10/24
+      routes:
+        - to: default
+          via: 10.30.0.1
+      nameservers:
+        addresses:
+          - 1.1.1.1
+          - 9.9.9.9

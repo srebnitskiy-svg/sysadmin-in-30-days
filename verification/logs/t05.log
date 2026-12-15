@@ -1,0 +1,41 @@
+== dnsmasq log (first lines)
+Oct 16 18:16:39 dnsmasq[1]: started, version 2.91 cachesize 150
+Oct 16 18:16:39 dnsmasq[1]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Oct 16 18:16:39 dnsmasq-dhcp[1]: DHCP, IP range 10.30.0.100 -- 10.30.0.150, lease time 8h
+Oct 16 18:16:39 dnsmasq-dhcp[1]: DHCP, sockets bound exclusively to interface eth0
+Oct 16 18:16:39 dnsmasq[1]: using nameserver 1.1.1.1#53
+Oct 16 18:16:39 dnsmasq[1]: using nameserver 9.9.9.9#53
+Oct 16 18:16:39 dnsmasq[1]: read /etc/hosts - 9 names
+== client requests a lease
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0xb7a31358)
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 4 (xid=0xb7a31358)
+DHCPOFFER of 10.30.0.133 from 10.30.0.10
+DHCPREQUEST for 10.30.0.133 on eth0 to 255.255.255.255 port 67 (xid=0x5813a3b7)
+DHCPACK of 10.30.0.133 from 10.30.0.10 (xid=0xb7a31358)
+bound to 10.30.0.133 -- renewal in 13636 seconds.
+--- address after DHCP:
+eth0@if36        UP             10.30.0.133/24 
+--- lease file:
+  fixed-address 10.30.0.133;
+  option routers 10.30.0.1;
+  option dhcp-lease-time 28800;
+  option domain-name-servers 10.30.0.10;
+  option domain-name "corp.lab.test";
+--- DNS: local record via dnsmasq
+10.30.0.10
+--- DNS: forwarded name via dnsmasq
+172.66.147.243
+104.20.23.154
+== dnsmasq log (DHCP exchange)
+Oct 16 18:16:39 dnsmasq[1]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Oct 16 18:16:39 dnsmasq-dhcp[1]: DHCP, IP range 10.30.0.100 -- 10.30.0.150, lease time 8h
+Oct 16 18:16:39 dnsmasq-dhcp[1]: DHCP, sockets bound exclusively to interface eth0
+Oct 16 18:17:08 dnsmasq-dhcp[1]: 3080917848 available DHCP range: 10.30.0.100 -- 10.30.0.150
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPDISCOVER(eth0) 82:f5:df:74:87:2c 
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPOFFER(eth0) 10.30.0.133 82:f5:df:74:87:2c 
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 available DHCP range: 10.30.0.100 -- 10.30.0.150
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPDISCOVER(eth0) 82:f5:df:74:87:2c 
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPOFFER(eth0) 10.30.0.133 82:f5:df:74:87:2c 
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 available DHCP range: 10.30.0.100 -- 10.30.0.150
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPREQUEST(eth0) 10.30.0.133 82:f5:df:74:87:2c 
+Oct 16 18:17:11 dnsmasq-dhcp[1]: 3080917848 DHCPACK(eth0) 10.30.0.133 82:f5:df:74:87:2c ee0a1b4353dc

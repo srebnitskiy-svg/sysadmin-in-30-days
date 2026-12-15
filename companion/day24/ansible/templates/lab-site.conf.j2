@@ -1,0 +1,15 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name {{ inventory_hostname }};
+
+    root {{ site_root }};
+    index index.html;
+
+    access_log /var/log/nginx/lab.access.log;
+    error_log  /var/log/nginx/lab.error.log;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

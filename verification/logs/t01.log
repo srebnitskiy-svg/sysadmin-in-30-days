@@ -1,0 +1,33 @@
+== shellcheck version: 0.9.0
+OK   /work/companion/day03/make-sample-data.sh
+OK   /work/companion/day06/fault.sh
+OK   /work/companion/day06/heal.sh
+OK   /work/companion/day08/offboard-user.sh
+OK   /work/companion/day09/safe-nginx-change.sh
+OK   /work/companion/day15/backup-data.sh
+
+In /work/companion/day15/restic-env.sh line 1:
+# Source this file:   source ~/restic-env.sh
+^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2148 -- Tips depend on target shell and y...
+FAIL /work/companion/day15/restic-env.sh
+OK   /work/companion/day16/restore-test.sh
+OK   /work/companion/day19/ufw-lab.sh
+
+In /work/companion/day22/clean-old-files.sh line 22:
+[[ "$days" =~ ^[0-9]+$ ]] && (( days >= 1 )) || { echo "DAYS must be a whole number >= 1" >&2; exit 2; }
+                          ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2015 -- Note that A && B || C is not if-t...
+FAIL /work/companion/day22/clean-old-files.sh
+OK   /work/companion/day22/disk-check.sh
+OK   /work/companion/lab/create-natnetwork.sh
+== dnsmasq Dnsmasq version 2.91  Copyright (c) 2000-2025 Simon Kelley
+-- default /etc/dnsmasq.conf active lines:
+dnsmasq: syntax check OK.
+OK   dnsmasq --test /work/companion/day05/dnsmasq-lab.conf
+dnsmasq: syntax check OK.
+OK   dnsmasq --test /work/companion/day05/dnsmasq-after-ad.conf

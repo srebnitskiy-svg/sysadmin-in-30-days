@@ -1,0 +1,25 @@
+PASS shellcheck ufw-lab.sh
+PASS shellcheck ransom-sim.sh
+-- /etc/apt/apt.conf.d/20auto-upgrades after package install:
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+-- allowed origins (first lines of 50unattended-upgrades):
+Unattended-Upgrade::Allowed-Origins {
+	"${distro_id}:${distro_codename}";
+	"${distro_id}:${distro_codename}-security";
+	// Extended Security Maintenance; doesn't necessarily exist for
+	// every release and this system may not have it installed, but if
+	// available, the policy for updates is such that unattended-upgrades
+	// should also install from here by default.
+fetch.run() result: 0
+Packages blacklist due to conffile prompts: []
+No packages found that can be upgraded unattended and no pending auto-removals
+The list of kept packages can't be calculated in dry-run mode.
+PASS unattended-upgrade --dry-run exits 0
+PASS ufw-lab dry-run: SSH allowed, port 53 not opened
+PASS ransom-sim simulate runs
+PASS exactly 3 files renamed to .locked
+PASS note created
+PASS bogus argument rejected
+
+SUMMARY: pass=8 fail=0

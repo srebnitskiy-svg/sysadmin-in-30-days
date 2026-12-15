@@ -1,0 +1,20 @@
+PASS shellcheck bootstrap-srv-linux.sh
+PASS shellcheck inject-failure.sh
+PASS bootstrap runs to the end
+PASS site page installed
+PASS nginx site enabled, default removed
+PASS nginx -t passes after bootstrap
+PASS dnsmasq lab.conf installed
+PASS AFTER_AD=1 installs the after-AD config
+PASS restic and ansible installed
+PASS bootstrap is repeatable
+PASS data failure removes exactly one file and keeps the original copy
+PASS web failure calls systemctl stop labweb
+PASS tmpfs mounted on /var/tmp for the disk test
+PASS disk failure raised usage to 85% (target 85%)
+PASS disk percent out of range rejected
+PASS disk percent text rejected
+PASS undo removes filler
+PASS bad argument rejected
+
+SUMMARY: pass=18 fail=0

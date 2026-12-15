@@ -1,0 +1,32 @@
+versions: nginx version: nginx/1.24.0 (Ubuntu) | OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024 | Version: 1.1.2-8ubuntu1~24.04.3
+== nginx
+PASS nginx -t on companion config
+PASS site served (200)
+PASS page content correct
+PASS nginx -t fails on broken config
+2026/10/16 18:12:33 [emerg] 4449#4449: unknown directive "bogus_directive" in /etc/nginx/sites-enabled/lab:6
+nginx: configuration file /etc/nginx/nginx.conf test failed
+PASS reload with broken config returns an error
+2026/10/16 18:12:33 [emerg] 4451#4451: unknown directive "bogus_directive" in /etc/nginx/sites-enabled/lab:6
+PASS OLD config keeps serving after rejected reload
+PASS start/restart with broken config FAILS (service would be down)
+2026/10/16 18:12:36 [emerg] 4457#4457: unknown directive "bogus_directive" in /etc/nginx/sites-enabled/lab:6
+PASS site is DOWN after restart with broken config
+PASS restored config works again
+== sshd syntax + effective values
+PASS sshd -t accepts 10-lab.conf
+permitrootlogin no pubkeyauthentication yes passwordauthentication no kbdinteractiveauthentication no 
+PASS effective: passwordauthentication no
+PASS effective: permitrootlogin no
+== passwd -l vs expiredate with a real sshd (key login)
+PASS baseline: key login works
+PASS after passwd -l: KEY LOGIN STILL WORKS (lock is not enough)
+PASS after usermod --expiredate 1: key login BLOCKED
+PASS with nologin shell: command execution blocked
+== netplan generate
+PASS netplan generate accepts netplan-lab.yaml
+== ufw dry run (script prints commands only)
+PASS ufw-lab.sh dry-run prints commands
+     dry-run lines: 9
+
+SUMMARY: pass=18 fail=0

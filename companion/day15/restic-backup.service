@@ -1,0 +1,11 @@
+# /etc/systemd/system/restic-backup.service
+[Unit]
+Description=Back up /srv/data with restic
+Requires=mnt-backup.mount
+After=mnt-backup.mount
+
+[Service]
+Type=oneshot
+Environment=RESTIC_REPOSITORY=/mnt/backup/restic
+Environment=RESTIC_PASSWORD_FILE=/root/.restic-password
+ExecStart=/usr/local/bin/backup-data.sh

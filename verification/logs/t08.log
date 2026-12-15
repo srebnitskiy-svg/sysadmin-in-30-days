@@ -1,0 +1,19 @@
+Preparing to unpack .../zabbix-sql-scripts_1%3a7.0.31-1+ubuntu24.04_all.deb ...
+Unpacking zabbix-sql-scripts (1:7.0.31-1+ubuntu24.04) ...
+Setting up zabbix-sql-scripts (1:7.0.31-1+ubuntu24.04) ...
+--- hosts (host|status 0=enabled|flags):
+Zabbix server|0|0
+--- templates linked to host 'Zabbix server':
+Zabbix server health
+Linux by Zabbix agent
+--- interfaces of 'Zabbix server':
+127.0.0.1|10050|1
+--- 'Linux by Zabbix agent' filesystem triggers:
+Linux: FS [{#FSNAME}]: Space is critically low
+Linux: FS [{#FSNAME}]: Space is low
+Linux: High swap space usage
+--- macros of that template related to FS:
+{$VFS.FS.PUSED.MAX.CRIT}|90
+{$VFS.FS.PUSED.MAX.WARN}|80
+--- default admin user:
+Admin

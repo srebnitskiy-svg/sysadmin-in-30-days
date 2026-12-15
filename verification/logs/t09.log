@@ -1,0 +1,19 @@
+﻿PASS parse Initialize-LabDC.ps1
+PASS parse Set-LabDns.ps1
+PASS parse Join-LabDomain.ps1
+PASS parse New-LabShare.ps1
+PASS parse New-LabStructure.ps1
+PASS parse New-LabUsers.ps1
+PASS parse Set-LabPasswordPolicy.ps1
+PASS parse Get-InactiveUsers.ps1
+PASS parse create-natnetwork.ps1
+PASS inactive report lists exactly stale, edge91, never_old (edge91,never_old,stale)
+PASS never-logged-on account labelled NeverLoggedOn
+PASS DaysInactive below 30 is rejected
+PASS -AsOf +120 days lists the previously active and the new accounts too
+PASS New-LabUsers -WhatIf creates nothing
+PASS real run creates 4 users and skips the existing mkowalski
+PASS bad CSV (bad name, duplicate, unknown department) is rejected
+PASS nothing was created from the bad CSV
+PASS CSV with missing columns is rejected
+SUMMARY: pass=18 fail=0

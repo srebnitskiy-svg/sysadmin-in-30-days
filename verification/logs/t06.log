@@ -1,0 +1,15 @@
+--- stand-in for systemd-resolved listening:
+UNCONN 0      0         127.0.0.53:53         0.0.0.0:*          
+--- (a) wildcard dnsmasq (no bind-interfaces):
+
+dnsmasq: failed to create listening socket for port 53: Address already in use
+--- (b) book config (bind-interfaces + listen-address):
+dnsmasq: started, version 2.91 cachesize 150
+dnsmasq: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq-dhcp: DHCP, IP range 10.30.0.100 -- 10.30.0.150, lease time 8h
+dnsmasq-dhcp: DHCP, sockets bound exclusively to interface eth0
+--- (c) after-AD config:
+dnsmasq: started, version 2.91 DNS disabled
+dnsmasq: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq-dhcp: DHCP, IP range 10.30.0.100 -- 10.30.0.150, lease time 8h
+dnsmasq-dhcp: DHCP, sockets bound exclusively to interface eth0

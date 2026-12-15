@@ -1,0 +1,45 @@
+== shellcheck on changed scripts
+PASS shellcheck safe-nginx-change.sh
+PASS shellcheck ufw-lab.sh
+PASS shellcheck zabbix-install.sh
+PASS shellcheck inject-failure.sh
+PASS shellcheck create-natnetwork.sh
+== F05 safe-nginx-change.sh with fake editors
+PASS editor exits 1 after writing garbage: file restored byte for byte, site still 200
+PASS nginx -t failure: file restored, site still 200
+PASS EDITOR with arguments works; valid change is reloaded
+PASS backups are kept
+== F03 ufw-lab.sh safety net
+PASS atd not running: script stops BEFORE touching the firewall
+PASS atd running: rules added and firewall enabled
+PASS root sees the safety-net job with atq
+PASS job runs the full path /usr/sbin/ufw disable
+PASS atrm removes the job
+PASS SSH allowed before enable
+PASS allow rule precedes enable
+== F02 zabbix-install.sh password handling (real packages, stub systemctl)
+PASS install runs with an apostrophe and a space in the password
+PASS database login works with: apostrophe+space
+PASS config holds the exact password: apostrophe+space
+PASS exactly one DBPassword line: apostrophe+space
+PASS re-run with & / \ $ backtick and double quote
+PASS database login works with: special characters
+PASS config holds the exact password: special characters
+PASS exactly one DBPassword line: special characters
+PASS old password no longer accepted after re-run
+PASS password with a line break is rejected
+PASS nginx listens on 8081
+PASS single listen line in zabbix nginx.conf
+PASS nginx -t passes with the Zabbix config
+PASS zabbix_server.conf is mode 640
+== F01 inject-failure.sh web option leaves nginx alone
+PASS web failure stops labweb, not nginx
+PASS undo starts labweb
+PASS old 'nginx' option is rejected
+== F08 create-natnetwork.sh against a stub VBoxManage (output format as in the VirtualBox manual; unverified against a real install)
+PASS clean run: network created, three forwards added
+PASS second run changes nothing (idempotent)
+PASS existing network with DHCP on is corrected
+PASS wrong address range: stops without modifying anything
+
+SUMMARY: pass=37 fail=0

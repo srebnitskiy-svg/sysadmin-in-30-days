@@ -1,0 +1,24 @@
+ansible [core 2.16.3]
+PASS syntax-check
+PASS ping local inventory
+
+PLAY RECAP *********************************************************************
+srv-linux                  : ok=10   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+PASS first run: failed=0
+PASS first run changed things
+PASS page served after run
+PLAY RECAP *********************************************************************
+srv-linux                  : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+PASS second run: changed=0 (idempotent)
+PLAY RECAP *********************************************************************
+srv-linux                  : ok=9    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+PASS check mode reports pending changes
+PASS check mode did not change the page
+PASS check mode did not start nginx
+PASS repair run failed=0
+PASS drift repaired
+
+SUMMARY: pass=11 fail=0

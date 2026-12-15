@@ -1,0 +1,23 @@
+PASS release package downloaded
+PASS all packages install
+   zabbix-agent2 1:7.0.31-1+ubuntu24.04
+   zabbix-frontend-php 1:7.0.31-1+ubuntu24.04
+   zabbix-nginx-conf 1:7.0.31-1+ubuntu24.04
+   zabbix-server-pgsql 1:7.0.31-1+ubuntu24.04
+PASS postgres started
+PASS role created
+PASS database created
+PASS schema imported
+-- nginx.conf listen lines in package default:
+2:#        listen          8080;
+3:#        server_name     example.com;
+-- after sed:
+2:        listen 8081;
+PASS nginx -t with zabbix conf
+ 16891:20261016:182026.892 Starting Zabbix Server. Zabbix 7.0.31 (revision e7da53eea21).
+ 16891:20261016:182026.904 current database version (mandatory/optional): 07000000/07000030
+ 16891:20261016:182026.927 server #0 started [main process]
+PASS zabbix_server started
+agent.ping                                    [s|1]
+vfs.fs.size[/,pused]                          [s|0.246971]
+net.tcp.service[http,127.0.0.1,80]            [s|0]

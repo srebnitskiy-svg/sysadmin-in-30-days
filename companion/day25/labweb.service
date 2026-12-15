@@ -1,0 +1,20 @@
+# /etc/systemd/system/labweb.service
+# A tiny, separate web service on port 8082 that serves the lab page. It exists ONLY so that Day 25 and
+# Day 29 can stop "a web service" and watch the monitoring notice, WITHOUT taking down nginx (which also
+# serves the Zabbix web interface on port 8081).
+#
+# Install:  sudo cp labweb.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now labweb
+# Check:    curl -sI http://localhost:8082 | head -1
+[Unit]
+Description=Lab web service on port 8082 (monitoring target)
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+WorkingDirectory=/var/www/lab
+ExecStart=/usr/bin/python3 -m http.server 8082 --bind 127.0.0.1 --directory /var/www/lab
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

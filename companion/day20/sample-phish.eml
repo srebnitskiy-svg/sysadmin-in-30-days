@@ -1,0 +1,33 @@
+Delivered-To: mkowalski@corp.lab.test
+Received: from mail-gw.example.net (mail-gw.example.net [203.0.113.77])
+	by mx.corp.lab.test with ESMTPS id 4f2c
+	for <mkowalski@corp.lab.test>; Tue, 13 Oct 2026 08:41:12 +0000
+Authentication-Results: mx.corp.lab.test;
+	spf=fail (sender IP is 203.0.113.77) smtp.mailfrom=cornpany.example;
+	dkim=none;
+	dmarc=fail action=none header.from=cornpany.example
+Return-Path: <bounce@cornpany.example>
+From: "Dennis Hale" <dennis@cornpany.example>
+Reply-To: dennis.hale.office@mail.example.org
+To: Margaret Kowalski <mkowalski@corp.lab.test>
+Subject: URGENT - supplier payment, new account details
+Date: Tue, 13 Oct 2026 08:40:55 +0000
+Message-ID: <20261013084055.7d1@mail-gw.example.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Margaret,
+
+Please transfer 120,000 to our supplier today, to the NEW account below.
+I am in a meeting and cannot take calls. Do not discuss this with anyone, and do
+not use the usual approval form, there is no time.
+
+IBAN: XX00 0000 0000 0000 0000 00
+Reference: tile order 7731
+
+Confirm by replying to this message as soon as it is done.
+
+Dennis
+
+(Everything above is invented for training. Domains use the reserved names example.net, example.org and
+cornpany.example; the addresses are from documentation ranges.)

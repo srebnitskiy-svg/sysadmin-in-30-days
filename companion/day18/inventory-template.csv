@@ -1,0 +1,4 @@
+System,Role,OS or firmware,Version,Owner,Internet-facing (yes/no),Supported until,Last updated,Next update window,Notes
+srv-linux,Web + DHCP + backup + monitoring,Ubuntu Server,24.04.x LTS,you,no,May 2029,,,Lab server
+dc01,Domain controller + DNS,Windows Server 2025 (evaluation),,you,no,Evaluation expires 180 days after install,,,Lab server
+client01,Workstation,Windows 11 Enterprise (evaluation),,you,no,Evaluation expires 90 days after install,,,Lab client

@@ -1,0 +1,61 @@
+== shellcheck again
+PASS shellcheck ./day03/make-sample-data.sh
+PASS shellcheck ./day06/fault.sh
+PASS shellcheck ./day06/heal.sh
+PASS shellcheck ./day08/offboard-user.sh
+PASS shellcheck ./day09/safe-nginx-change.sh
+PASS shellcheck ./day15/backup-data.sh
+PASS shellcheck ./day15/restic-env.sh
+PASS shellcheck ./day16/restore-test.sh
+PASS shellcheck ./day19/ufw-lab.sh
+PASS shellcheck ./day22/clean-old-files.sh
+PASS shellcheck ./day22/disk-check.sh
+PASS shellcheck ./lab/create-natnetwork.sh
+== make-sample-data
+PASS sample data to /tmp/sd
+PASS (refused as intended) sample data refuses /etc
+PASS sample data count = 15
+== disk-check
+PASS disk-check default
+PASS (refused as intended) disk-check threshold 1 returns non-zero
+PASS (refused as intended) disk-check rejects text
+PASS (refused as intended) disk-check rejects 0
+== clean-old-files
+PASS clean dry-run lists old files only
+PASS dry-run deleted nothing
+PASS real delete
+PASS only the new file remains
+PASS (refused as intended) refuses /
+PASS (refused as intended) refuses /etc
+PASS (refused as intended) refuses /srv/data
+PASS (refused as intended) refuses relative path
+PASS (refused as intended) refuses missing args
+PASS (refused as intended) refuses days=abc
+PASS (refused as intended) refuses /home via prefix
+== offboard-user
+PASS dry-run changes nothing
+PASS account still has shell after dry-run
+PASS key still present after dry-run
+PASS real offboard
+PASS shell is nologin
+PASS authorized_keys parked
+PASS account expired
+PASS password locked
+PASS archive exists
+PASS (refused as intended) refuses root
+PASS (refused as intended) refuses unknown
+PASS (refused as intended) refuses no arg
+== restic backup/restore
+PASS restic init
+PASS backup dry-run
+PASS dry-run created no snapshot
+PASS real backup
+PASS snapshot exists
+PASS restore-test identical
+PASS (refused as intended) restore-test detects change
+PASS (refused as intended) restore-test detects missing file
+PASS restic check
+PASS (refused as intended) backup refuses missing source
+PASS (refused as intended) backup refuses without env
+
+SUMMARY: pass=53 fail=0
